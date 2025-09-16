@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC connection -->
+        <property name="hibernate.connection.driver_class">oracle.jdbc.OracleDriver</property>
+
+        <!-- Replace the URL, user, password with your DB details -->
+        <!-- Example: jdbc:oracle:thin:@localhost:1521:XE -->
+        <property name="hibernate.connection.url">jdbc:oracle:thin:@localhost:1521:XE</property>
+        <property name="hibernate.connection.username">system</property>
+        <property name="hibernate.connection.password">0986</property>
+
+        <property name="hibernate.dialect">org.hibernate.dialect.Oracle12cDialect</property>
+        <property name="hibernate.hbm2ddl.auto">update</property> <!-- update creates/updates tables -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <!-- Mapping classes -->
+        <mapping class="com.example.hospital.model.User"/>
+        <mapping class="com.example.hospital.model.Patient"/>
+        <mapping class="com.example.hospital.model.Doctor"/>
+        <mapping class="com.example.hospital.model.Appointment"/>
+        <mapping class="com.example.hospital.model.Prescription"/>
+    </session-factory>
+</hibernate-configuration>
